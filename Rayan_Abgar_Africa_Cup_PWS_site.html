@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AFCON 2025 Predictor | PWS</title>
+  <style>
+/* Africa vibe: warm goud/oranje + kente accent */
+:root{
+  --bg:#0b0f14;
+  --card:#101824;
+  --text:#e9eef5;
+  --muted:#a8b3c5;
+  --gold:#f2b705;
+  --orange:#ff6a00;
+  --green:#27c28a;
+  --line:rgba(255,255,255,.08);
+  --shadow: 0 16px 50px rgba(0,0,0,.45);
+  --r:18px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(242,183,5,.25), transparent 55%),
+    radial-gradient(1000px 700px at 90% 0%, rgba(39,194,138,.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(255,106,0,.18), transparent 55%),
+    var(--bg);
+  color:var(--text);
+}
+.hero{
+  position:relative;
+  min-height: 420px;
+  padding: 26px 18px 34px;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero .overlay{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(11,15,20,.35), rgba(11,15,20,.95)),
+    radial-gradient(800px 350px at 25% 30%, rgba(242,183,5,.22), transparent 65%),
+    radial-gradient(900px 400px at 78% 35%, rgba(255,106,0,.18), transparent 70%);
+  pointer-events:none;
+}
+.nav{
+  position:relative;
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+.badge{
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color:#0b0f14;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+}
+.brand-title{font-size:18px}
+.nav-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.input, .select{
+  background: rgba(16,24,36,.75);
+  border:1px solid var(--line);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:12px;
+  outline:none;
+}
+.input{min-width:240px}
+.select{min-width:280px}
+
+.hero-content{
+  position:relative;
+  max-width:1100px;
+  margin: 44px auto 0;
+}
+.hero-content h1{
+  margin:0 0 10px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height:1.05;
+}
+.hero-content p{
+  margin:0;
+  max-width: 760px;
+  color:var(--muted);
+  font-size: 15.5px;
+}
+.hero-cards{
+  margin-top:18px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.mini-card{
+  background: rgba(16,24,36,.72);
+  border:1px solid var(--line);
+  border-radius: 16px;
+  padding:12px 14px;
+  min-width: 160px;
+  box-shadow: var(--shadow);
+}
+.mini-label{color:var(--muted); font-size:12px}
+.mini-value{font-size:20px; font-weight:800; margin-top:4px}
+
+.container{
+  max-width:1100px;
+  margin: 18px auto 34px;
+  padding: 0 18px;
+  display:grid;
+  grid-template-columns: 1.25fr .95fr;
+  gap: 16px;
+}
+@media (max-width: 980px){
+  .container{grid-template-columns:1fr}
+}
+
+.panel{
+  background: rgba(16,24,36,.60);
+  border:1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.panel-head{
+  padding:16px 16px 10px;
+  border-bottom:1px solid var(--line);
+}
+.panel-head h2{margin:0 0 4px; font-size:18px}
+.muted{color:var(--muted)}
+
+.grid{
+  padding:14px;
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:12px;
+}
+@media (max-width: 560px){
+  .grid{grid-template-columns:1fr}
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(15,23,34,.92), rgba(15,23,34,.70));
+  border:1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  cursor:pointer;
+  transition: transform .12s ease, border-color .12s ease;
+}
+.card:hover{transform: translateY(-2px); border-color: rgba(242,183,5,.35)}
+.card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.card h3{margin:0; font-size:18px}
+.pill{
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.04);
+  font-size:12px;
+  color: var(--muted);
+}
+.score{
+  font-weight:900;
+  font-size:22px;
+  margin-top:10px;
+}
+.score small{font-weight:700; color:var(--muted); font-size:12px}
+.metrics{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:8px;
+}
+.metric{
+  border:1px solid var(--line);
+  background: rgba(255,255,255,.03);
+  border-radius: 12px;
+  padding:10px;
+}
+.metric .k{color:var(--muted); font-size:12px}
+.metric .v{font-weight:800; margin-top:4px}
+.detail{padding: 14px;}
+.detail-empty{
+  padding: 18px;
+  border:1px dashed rgba(255,255,255,.18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+}
+.kente{
+  height: 10px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0 24px,
+    var(--orange) 24px 48px,
+    var(--green) 48px 72px,
+    rgba(255,255,255,.10) 72px 96px
+  );
+  margin-bottom:14px;
+}
+.detail h3{margin:0 0 6px}
+.detail .sub{color:var(--muted); margin:0 0 12px}
+.table{
+  width:100%;
+  border-collapse: collapse;
+  overflow:hidden;
+  border-radius: 14px;
+  border:1px solid var(--line);
+}
+.table th, .table td{
+  padding:10px 10px;
+  border-bottom:1px solid var(--line);
+  font-size: 13.5px;
+  vertical-align: top;
+}
+.table th{text-align:left; color:var(--muted); background: rgba(255,255,255,.03)}
+.table tr:last-child td{border-bottom:none}
+.list{
+  margin:10px 0 0;
+  padding-left: 18px;
+  color: var(--text);
+}
+.footer{
+  border-top:1px solid var(--line);
+  padding:16px 18px;
+  color:var(--muted);
+}
+.footer-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+
+.full{grid-column:1/-1}
+.rank-wrap{padding:14px; display:grid; grid-template-columns: 1fr 1.1fr; gap:12px}
+@media (max-width: 980px){ .rank-wrap{grid-template-columns:1fr} }
+.top3{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+@media (max-width: 700px){ .top3{grid-template-columns:1fr} }
+.topcard{
+  background: linear-gradient(135deg, rgba(242,183,5,.20), rgba(255,106,0,.10));
+  border:1px solid rgba(242,183,5,.25);
+  border-radius: 18px;
+  padding:14px;
+}
+.topcard .place{font-weight:900; color:var(--gold); font-size:12px; letter-spacing:.3px}
+.topcard .tname{margin-top:6px; font-size:18px; font-weight:900}
+.topcard .tsub{margin-top:6px; color:var(--muted); font-size:12px}
+.topcard .tscore{margin-top:10px; font-size:26px; font-weight:950}
+.rank-table-wrap{overflow:auto}
+.flag{margin-right:8px}
+
+
+.bracket{
+  padding:14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:12px;
+  overflow:auto;
+}
+@media (max-width: 980px){
+  .bracket{grid-template-columns:1fr}
+}
+.round{
+  border:1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  padding:12px;
+  min-width: 280px;
+}
+.round-title{
+  font-weight:900;
+  margin-bottom:10px;
+  color: var(--muted);
+  letter-spacing:.2px;
+}
+.match{
+  display:grid;
+  gap:8px;
+  padding:10px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  margin-bottom:10px;
+  background: rgba(0,0,0,.12);
+}
+.team-btn{
+  width:100%;
+  text-align:left;
+  padding:10px 12px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(16,24,36,.75);
+  color: var(--text);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.team-btn[disabled]{
+  opacity:.65;
+  cursor:not-allowed;
+}
+.team-btn .left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.team-btn .flag{
+  font-size:18px;
+}
+.team-btn .name{
+  font-weight:850;
+}
+.team-btn.selected{
+  border-color: rgba(242,183,5,.45);
+  box-shadow: 0 0 0 3px rgba(242,183,5,.12);
+}
+.team-btn .tag{
+  font-size:12px;
+  color: var(--muted);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:999px;
+  padding:4px 8px;
+  background: rgba(255,255,255,.03);
+}
+.winner-box{
+  margin-top:12px;
+  border:1px solid rgba(242,183,5,.25);
+  background: linear-gradient(135deg, rgba(242,183,5,.16), rgba(255,106,0,.08));
+  border-radius: 16px;
+  padding:14px;
+}
+.winner-title{
+  font-weight:900;
+  color: var(--gold);
+  letter-spacing:.2px;
+}
+.winner-name{
+  margin-top:6px;
+  font-size:22px;
+  font-weight:950;
+}
+.winner-actions{margin-top:10px}
+.btn{
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(16,24,36,.75);
+  color: var(--text);
+  padding:10px 12px;
+  border-radius: 12px;
+  cursor:pointer;
+}
+.btn:hover{border-color: rgba(242,183,5,.35)}
+
+
+.groups{
+  padding:14px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+}
+@media (max-width: 980px){ .groups{grid-template-columns:1fr} }
+.gcard{
+  border:1px solid var(--line);
+  border-radius: 16px;
+  padding:12px;
+  background: rgba(255,255,255,.03);
+}
+.gtitle{
+  display:flex; align-items:center; justify-content:space-between;
+  font-weight:950; margin-bottom:10px;
+}
+.gtitle .muted{font-weight:700; font-size:12px}
+.grow{display:grid; grid-template-columns: 1fr 90px; gap:8px; align-items:center; margin-bottom:8px}
+.gteam{display:flex; align-items:center; gap:10px; font-weight:850}
+select.pos{
+  width:100%;
+  padding:8px 10px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(16,24,36,.75);
+  color: var(--text);
+}
+select.pos:focus{outline:none; border-color: rgba(242,183,5,.35)}
+.qualify{
+  margin-top:12px;
+  padding:14px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.qualify-grid{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+}
+@media (max-width: 980px){ .qualify-grid{grid-template-columns:1fr} }
+.qbox{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: 16px;
+  padding:12px;
+  background: rgba(0,0,0,.12);
+}
+.qtitle{font-weight:900; margin-bottom:10px}
+.qchips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  border-radius:999px;
+  padding:6px 10px;
+  font-weight:850;
+  font-size:12px;
+}
+.chip.gold{border-color: rgba(242,183,5,.35)}
+.qualify-actions{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="overlay"></div>
+
+    <nav class="nav">
+      <div class="brand">
+        <span class="badge">AFCON</span>
+        <span class="brand-title">Predictor</span>
+      </div>
+
+      <div class="nav-actions">
+        <input id="search" class="input" placeholder="Zoek land (bv. Marokko)" />
+        <select id="sort" class="select">
+          <option value="score_desc">Sorteer: Modelscore (hoog → laag)</option>
+          <option value="rank_asc">FIFA-ranking (laag → hoog)</option>
+          <option value="value_desc">Marktwaarde (hoog → laag)</option>
+          <option value="def_asc">Tegengoals p/w (laag → hoog)</option>
+          <option value="att_desc">Goals p/w (hoog → laag)</option>
+          <option value="pos_desc">Balbezit % (hoog → laag)</option>
+        </select>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1>AFCON 2025 • Data-voorspelling</h1>
+      <p>
+        Deze site hoort bij mijn PWS. Ik vergelijk 12 landen met 12 statistieken en maak een voorspelling wie de beste kans heeft om de Afrika Cup te winnen.
+      </p>
+
+      <div class="hero-cards">
+        <div class="mini-card">
+          <div class="mini-label">Landen</div>
+          <div class="mini-value" id="countCountries">12</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Statistieken</div>
+          <div class="mini-value">12</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Locatie</div>
+          <div class="mini-value">Marokko</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="panel full">
+      <div class="panel-head">
+        <h2>Ranglijst (modelscore)</h2>
+        <p class="muted">Dit is een snelle ranking op basis van mijn model. Scores worden automatisch berekend uit de 12 statistieken.</p>
+      </div>
+
+      <div class="rank-wrap">
+        <div class="top3" id="top3"></div>
+        <div class="rank-table-wrap">
+          <table class="table" id="rankTable">
+            <thead>
+              <tr><th>#</th><th>Land</th><th>Score</th><th>FIFA</th><th>Balbezit</th><th>Tegengoals</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel full">
+      <div class="panel-head">
+        <h2>Maak je eigen voorspelling (bracket)</h2>
+        <p class="muted">Kies per wedstrijd wie doorgaat. Je bracket wordt automatisch aangevuld tot en met de winnaar.</p>
+      </div>
+
+      <div class="bracket" id="bracket">
+        <div class="round">
+          <div class="round-title">Kwartfinales</div>
+          <div class="match" data-round="qf" data-match="1">
+            <button class="team-btn" data-slot="a"></button>
+            <button class="team-btn" data-slot="b"></button>
+          </div>
+          <div class="match" data-round="qf" data-match="2">
+            <button class="team-btn" data-slot="a"></button>
+            <button class="team-btn" data-slot="b"></button>
+          </div>
+          <div class="match" data-round="qf" data-match="3">
+            <button class="team-btn" data-slot="a"></button>
+            <button class="team-btn" data-slot="b"></button>
+          </div>
+          <div class="match" data-round="qf" data-match="4">
+            <button class="team-btn" data-slot="a"></button>
+            <button class="team-btn" data-slot="b"></button>
+          </div>
+        </div>
+
+        <div class="round">
+          <div class="round-title">Halve finales</div>
+          <div class="match" data-round="sf" data-match="1">
+            <button class="team-btn" data-slot="a" disabled></button>
+            <button class="team-btn" data-slot="b" disabled></button>
+          </div>
+          <div class="match" data-round="sf" data-match="2">
+            <button class="team-btn" data-slot="a" disabled></button>
+            <button class="team-btn" data-slot="b" disabled></button>
+          </div>
+        </div>
+
+        <div class="round">
+          <div class="round-title">Finale</div>
+          <div class="match" data-round="f" data-match="1">
+            <button class="team-btn" data-slot="a" disabled></button>
+            <button class="team-btn" data-slot="b" disabled></button>
+          </div>
+
+          <div class="winner-box" id="winnerBox">
+            <div class="winner-title">Jouw winnaar</div>
+            <div class="winner-name" id="winnerName">—</div>
+            <div class="winner-sub muted" id="winnerSub">Klik in de finale op de winnaar.</div>
+            <div class="winner-actions">
+              <button class="btn" id="resetBracket">Reset bracket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel full">
+      <div class="panel-head">
+        <h2>Groepsfase (AFCON 2025) – maak je eigen doorstroming</h2>
+        <p class="muted">Kies per groep wie 1e t/m 4e wordt. De top 2 gaat altijd door. Daarna kies je ook 4 “beste nummers 3”.</p>
+      </div>
+
+      <div class="groups" id="groups"></div>
+
+      <div class="qualify">
+        <div class="qualify-head">
+          <h3>Teams die doorgaan</h3>
+          <p class="muted">Top 2 per groep + 4 beste nummers 3 (die jij selecteert).</p>
+        </div>
+
+        <div class="qualify-grid">
+          <div class="qbox">
+            <div class="qtitle">Automatisch (Top 2)</div>
+            <div class="qchips" id="qTop2"></div>
+          </div>
+          <div class="qbox">
+            <div class="qtitle">Jouw 4 beste nummers 3</div>
+            <div class="qchips" id="qBest3"></div>
+          </div>
+          <div class="qbox">
+            <div class="qtitle">Totaal door</div>
+            <div class="qchips" id="qAll"></div>
+          </div>
+        </div>
+
+        <div class="qualify-actions">
+          <button class="btn" id="useQualified">Gebruik deze teams voor het bracket (Top 8)</button>
+          <span class="muted" id="useHint">Tip: je bracket blijft simpel (QF→SF→F), maar wordt nu gevuld met teams die jij laat doorgaan.</span>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Teams</h2>
+        <p class="muted">Klik op een kaart om alle cijfers te zien (incl. laatste 5 uitslagen).</p>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Detail</h2>
+        <p class="muted">Hier zie je de 12 statistieken van het gekozen land.</p>
+      </div>
+      <div id="detail" class="detail">
+        <div class="detail-empty">
+          <div class="kente"></div>
+          <h3>Kies een land</h3>
+          <p>Tip: sorteer op modelscore om meteen je favorieten bovenaan te zien.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Gemaakt voor PWS • AFCON Predictor</span>
+      <span class="muted">Afrika-sfeer • strak • data-driven</span>
+    </div>
+  </footer>
+
+  <script>
+const teams = [
+  {
+    "name": "Marokko",
+    "fifaRank": 8,
+    "marketValueM": 435.55,
+    "top5Players": 20,
+    "formW": 4,
+    "formG": 1,
+    "formV": 0,
+    "goalDiff5": 6,
+    "goalsPer10": 1.8,
+    "concededPer10": 0.3,
+    "afconTitles": 1,
+    "bestLast3": "Kwartfinale (2021)",
+    "possession": 60,
+    "penaltyStrength": 8,
+    "injuries": "1 (Ziyech)",
+    "last5Results": [
+      "Jordanië 2–3 Marokko",
+      "Marokko 3–0 Verenigde Arabische Emiraten",
+      "Marokko 1–0 Syrië",
+      "Marokko 1–0 Saudi-Arabië",
+      "Oman 0–0 Marokko"
+    ]
+  },
+  {
+    "name": "Senegal",
+    "fifaRank": 12,
+    "marketValueM": 405.9,
+    "top5Players": 19,
+    "formW": 3,
+    "formG": 1,
+    "formV": 1,
+    "goalDiff5": 12,
+    "goalsPer10": 3.0,
+    "concededPer10": 0.6,
+    "afconTitles": 1,
+    "bestLast3": "Winnaar (AFCON 2021)",
+    "possession": 54,
+    "penaltyStrength": 8,
+    "injuries": "2",
+    "last5Results": [
+      "Benin 0–3 Senegal",
+      "Senegal 1–1 DR Congo",
+      "Senegal 3–0 Botswana",
+      "Senegal 8–0 Kenya",
+      "Brazilië 2–0 Senegal"
+    ]
+  },
+  {
+    "name": "Nigeria",
+    "fifaRank": 26,
+    "marketValueM": 281.78,
+    "top5Players": 8,
+    "formW": 3,
+    "formG": 2,
+    "formV": 0,
+    "goalDiff5": 8,
+    "goalsPer10": 1.6,
+    "concededPer10": 1.0,
+    "afconTitles": 3,
+    "bestLast3": "Finale (AFCON 2023)",
+    "possession": 52,
+    "penaltyStrength": 6,
+    "injuries": "0–1",
+    "last5Results": [
+      "Nigeria 1–1 DR Congo",
+      "Nigeria 4–1 Gabon",
+      "Nigeria 4–0 Benin",
+      "Lesotho 1–2 Nigeria",
+      "South Africa 1–1 Nigeria"
+    ]
+  },
+  {
+    "name": "Egypte",
+    "fifaRank": 31,
+    "marketValueM": 138.0,
+    "top5Players": 3,
+    "formW": 3,
+    "formG": 2,
+    "formV": 0,
+    "goalDiff5": 4,
+    "goalsPer10": 1.5,
+    "concededPer10": 0.6,
+    "afconTitles": 7,
+    "bestLast3": "Finale (2021)",
+    "possession": 56,
+    "penaltyStrength": null,
+    "injuries": "1 (Mohamed Abdelmonem)",
+    "last5Results": [
+      "Egypte 2–0 Sierra Leone",
+      "Egypte 1–1 Burkina Faso",
+      "Egypte 2–1 Malawi",
+      "Guinee 0–1 Egypte",
+      "Egypte 1–1 Mozambique"
+    ]
+  },
+  {
+    "name": "Ivoorkust",
+    "fifaRank": 37,
+    "marketValueM": 370.0,
+    "top5Players": 10,
+    "formW": 4,
+    "formG": 1,
+    "formV": 0,
+    "goalDiff5": 7,
+    "goalsPer10": 1.6,
+    "concededPer10": 0.4,
+    "afconTitles": 3,
+    "bestLast3": "Kwartfinale (2019)",
+    "possession": 53,
+    "penaltyStrength": 7,
+    "injuries": "0–1",
+    "last5Results": [
+      "Ivoorkust 2–0 Zambia",
+      "Gabon 1–1 Ivoorkust",
+      "Ivoorkust 3–1 Zimbabwe",
+      "Ivoorkust 1–0 Burundi",
+      "Tanzania 0–2 Ivoorkust"
+    ]
+  },
+  {
+    "name": "Algerije",
+    "fifaRank": 28,
+    "marketValueM": 229.0,
+    "top5Players": 9,
+    "formW": 3,
+    "formG": 0,
+    "formV": 1,
+    "goalDiff5": 7,
+    "goalsPer10": 1.8,
+    "concededPer10": 1.0,
+    "afconTitles": 2,
+    "bestLast3": "Winnaar (2019)",
+    "possession": 55,
+    "penaltyStrength": 7,
+    "injuries": "0–1",
+    "last5Results": [
+      "Botswana 1–3 Algerije",
+      "Algerije 5–1 Mozambique",
+      "Algerije 2–0 Rwanda",
+      "Zweden 4–3 Algerije"
+    ]
+  },
+  {
+    "name": "Botswana",
+    "fifaRank": 144,
+    "marketValueM": 3.23,
+    "top5Players": 0,
+    "formW": 0,
+    "formG": 1,
+    "formV": 4,
+    "goalDiff5": -8,
+    "goalsPer10": 0.8,
+    "concededPer10": 1.8,
+    "afconTitles": 0,
+    "bestLast3": "weinig/geen",
+    "possession": 38,
+    "penaltyStrength": 4,
+    "injuries": "—",
+    "last5Results": [
+      "Guinea 2–2 Botswana",
+      "Senegal 3–0 Botswana",
+      "Benin 1–0 Botswana",
+      "Botswana 0–3 DR Congo",
+      "Botswana 0–1 Oeganda"
+    ]
+  },
+  {
+    "name": "Comoren",
+    "fifaRank": 106,
+    "marketValueM": 18.7,
+    "top5Players": 0,
+    "formW": 0,
+    "formG": 2,
+    "formV": 3,
+    "goalDiff5": -5,
+    "goalsPer10": 1.6,
+    "concededPer10": 1.8,
+    "afconTitles": 0,
+    "bestLast3": "Achtste finale (2021)",
+    "possession": 41,
+    "penaltyStrength": 5,
+    "injuries": "—",
+    "last5Results": [
+      "Comoren 1–3 Saudi-Arabië",
+      "Oman 2–1 Comoren",
+      "Marokko 2–0 Comoren",
+      "Zambia 0–0 Comoren",
+      "Comoren 0–0 Mali"
+    ]
+  },
+  {
+    "name": "Mozambique",
+    "fifaRank": 101,
+    "marketValueM": 25.13,
+    "top5Players": 0,
+    "formW": 1,
+    "formG": 1,
+    "formV": 3,
+    "goalDiff5": -2,
+    "goalsPer10": 1.0,
+    "concededPer10": 1.9,
+    "afconTitles": 0,
+    "bestLast3": "meestal groepsfase",
+    "possession": 42,
+    "penaltyStrength": 5,
+    "injuries": "—",
+    "last5Results": [
+      "Marokko 1–0 Mozambique",
+      "Tsjaad 2–2 Mozambique",
+      "Ivoorkust 1–0 Mozambique",
+      "Gabon 2–3 Mozambique",
+      "Mozambique 1–2 Kameroen"
+    ]
+  },
+  {
+    "name": "Oeganda",
+    "fifaRank": 88,
+    "marketValueM": 8.68,
+    "top5Players": 0,
+    "formW": 0,
+    "formG": 1,
+    "formV": 4,
+    "goalDiff5": -9,
+    "goalsPer10": 1.6,
+    "concededPer10": 1.8,
+    "afconTitles": 0,
+    "bestLast3": "geen grote prestaties",
+    "possession": 52,
+    "penaltyStrength": 5,
+    "injuries": "—",
+    "last5Results": [
+      "Algerije 2–1 Oeganda",
+      "Marokko 4–0 Oeganda",
+      "Tunesië 3–1 Oeganda",
+      "Oeganda 1–1 Tanzania",
+      "Oeganda 1–3 Nigeria"
+    ]
+  },
+  {
+    "name": "Benin",
+    "fifaRank": 92,
+    "marketValueM": 13.93,
+    "top5Players": 1,
+    "formW": 1,
+    "formG": 0,
+    "formV": 4,
+    "goalDiff5": -10,
+    "goalsPer10": 0.9,
+    "concededPer10": 1.4,
+    "afconTitles": 0,
+    "bestLast3": "kwartfinale (2019)",
+    "possession": 54,
+    "penaltyStrength": 6,
+    "injuries": "—",
+    "last5Results": [
+      "Nigeria 4–0 Benin",
+      "Benin 0–3 Burkina Faso",
+      "DR Congo 1–0 Benin",
+      "Benin 1–0 Botswana",
+      "Benin 0–3 Senegal"
+    ]
+  },
+  {
+    "name": "Soedan",
+    "fifaRank": 117,
+    "marketValueM": 3.3,
+    "top5Players": 0,
+    "formW": 1,
+    "formG": 0,
+    "formV": 4,
+    "goalDiff5": -8,
+    "goalsPer10": 0.5,
+    "concededPer10": 1.7,
+    "afconTitles": 1,
+    "bestLast3": "meestal groepsfase",
+    "possession": 54,
+    "penaltyStrength": 5,
+    "injuries": "—",
+    "last5Results": [
+      "Bahrain 3–1 Soedan",
+      "Algerije 3–0 Soedan",
+      "Equatoriaal-Guinea 0–1 Soedan",
+      "Soedan 0–2 Burkina Faso",
+      "Senegal 3–1 Soedan"
+    ]
+  }
+];
+
+
+const flags = {
+  "Marokko":"🇲🇦",
+  "Senegal":"🇸🇳",
+  "Nigeria":"🇳🇬",
+  "Egypte":"🇪🇬",
+  "Ivoorkust":"🇨🇮",
+  "Algerije":"🇩🇿",
+  "Botswana":"🇧🇼",
+  "Comoren":"🇰🇲",
+  "Mozambique":"🇲🇿",
+  "Oeganda":"🇺🇬",
+  "Benin":"🇧🇯",
+  "Soedan":"🇸🇩"
+};
+
+
+// Helpers
+const num = (v) => (v === null || v === undefined) ? null : Number(v);
+const safe = (v, fallback='—') => (v === null || v === undefined || v === '' ? fallback : v);
+
+function calcScore(t) {
+  // Normaliseer simpel (0..1) met redelijke ranges, en skip ontbrekende waarden
+  const parts = [];
+
+  // FIFA rank (lager beter): 1..200
+  if (num(t.fifaRank) !== null) {
+    parts.push({w:0.20, s:(200 - t.fifaRank)/200});
+  }
+  // Marktwaarde (0..450 miljoen)
+  if (num(t.marketValueM) !== null) {
+    parts.push({w:0.15, s:Math.min(t.marketValueM/450, 1)});
+  }
+  // Top5 spelers (0..20)
+  if (num(t.top5Players) !== null) {
+    parts.push({w:0.10, s:Math.min(t.top5Players/20, 1)});
+  }
+  // Aanval (0..3 goals p/w)
+  if (num(t.goalsPer10) !== null) {
+    parts.push({w:0.20, s:Math.min(t.goalsPer10/3.0, 1)});
+  }
+  // Verdediging (0..2.5 tegengoals p/w, lager beter)
+  if (num(t.concededPer10) !== null) {
+    parts.push({w:0.20, s:1 - Math.min(t.concededPer10/2.5, 1)});
+  }
+  // Balbezit (30..65)
+  if (num(t.possession) !== null) {
+    parts.push({w:0.10, s:Math.min(Math.max((t.possession-30)/35, 0), 1)});
+  }
+  // Penalty (1..10)
+  if (num(t.penaltyStrength) !== null) {
+    parts.push({w:0.05, s:Math.min(t.penaltyStrength/10, 1)});
+  }
+
+  // Her-schaal gewichten als er waardes missen
+  const wSum = parts.reduce((a,p)=>a+p.w,0);
+  if (wSum === 0) return 0;
+  const score = 100 * parts.reduce((a,p)=>a + (p.w/wSum)*p.s, 0);
+  return Math.round(score);
+}
+
+function fmtMoneyM(m) {
+  if (m === null || m === undefined) return "—";
+  return "€" + Number(m).toFixed(2).replace(".", ",") + "m";
+}
+
+function fmtRank(r) {
+  return (r === null || r === undefined) ? "—" : "#" + r;
+}
+
+const grid = document.getElementById("grid");
+const detail = document.getElementById("detail");
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+const countCountries = document.getElementById("countCountries");
+
+function render(list) {
+  countCountries.textContent = list.length;
+  grid.innerHTML = "";
+  list.forEach(t => {
+    const score = calcScore(t);
+
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="card-top">
+        <div>
+          <h3><span class="flag">${flags[t.name] || ''}</span>${t.name}</h3>
+          <div class="pill">FIFA ${fmtRank(t.fifaRank)} • ${fmtMoneyM(t.marketValueM)}</div>
+        </div>
+        <div class="pill">Balbezit ${safe(t.possession, "—")}${t.possession!==null? "%":""}</div>
+      </div>
+
+      <div class="score">${score} <small>/ 100</small></div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Goals p/w (10)</div><div class="v">${safe(t.goalsPer10)}</div></div>
+        <div class="metric"><div class="k">Tegengoals p/w (10)</div><div class="v">${safe(t.concededPer10)}</div></div>
+        <div class="metric"><div class="k">Vorm (W-G-V)</div><div class="v">${safe((t.formW??"—")+"-"+(t.formG??"—")+"-"+(t.formV??"—"))}</div></div>
+        <div class="metric"><div class="k">Penalty</div><div class="v">${(t.penaltyStrength!==null && t.penaltyStrength!==undefined) ? t.penaltyStrength+"/10" : "—"}</div></div>
+      </div>
+    `;
+    el.addEventListener("click", () => showDetail(t));
+    grid.appendChild(el);
+  });
+}
+
+function showDetail(t) {
+  const score = calcScore(t);
+
+  const rows = [
+    ["FIFA-ranking", fmtRank(t.fifaRank)],
+    ["Totale marktwaarde", fmtMoneyM(t.marketValueM)],
+    ["Top 5 league spelers", safe(t.top5Players)],
+    ["Laatste 5 W/G/V", safe((t.formW??"—")+"W – "+(t.formG??"—")+"G – "+(t.formV??"—")+"V")],
+    ["Doelsaldo laatste 5", safe(t.goalDiff5)],
+    ["Goals per wedstrijd (laatste 10)", safe(t.goalsPer10)],
+    ["Tegengoals per wedstrijd (laatste 10)", safe(t.concededPer10)],
+    ["AFCON titels", safe(t.afconTitles)],
+    ["Beste prestatie laatste 3 AFCON’s", safe(t.bestLast3)],
+    ["Balbezit % per wedstrijd", t.possession!==null ? (t.possession + "%") : "—"],
+    ["Penalty-sterkte", t.penaltyStrength!==null && t.penaltyStrength!==undefined ? (t.penaltyStrength + "/10") : "—"],
+    ["Blessures basisspelers", safe(t.injuries)],
+  ];
+
+  const last5 = (t.last5Results && t.last5Results.length)
+    ? `<h4 style="margin:14px 0 6px;">Laatste 5 uitslagen</h4>
+       <ul class="list">${t.last5Results.map(x=>`<li>${x}</li>`).join("")}</ul>`
+    : "";
+
+  detail.innerHTML = `
+    <div class="kente"></div>
+    <h3><span class="flag">${flags[t.name] || ''}</span>${t.name}</h3>
+    <p class="sub">Modelscore: <b>${score}/100</b> • (scores worden automatisch herberekend als er waarden ontbreken)</p>
+
+    <table class="table">
+      <thead><tr><th>Statistiek</th><th>Waarde</th></tr></thead>
+      <tbody>
+        ${rows.map(([k,v]) => `<tr><td>${k}</td><td><b>${v}</b></td></tr>`).join("")}
+      </tbody>
+    </table>
+
+    ${last5}
+  `;
+}
+
+function getFiltered() {
+  const q = search.value.trim().toLowerCase();
+  let list = teams.filter(t => t.name.toLowerCase().includes(q));
+
+  const s = sort.value;
+  if (s === "score_desc") list.sort((a,b)=> calcScore(b)-calcScore(a));
+  if (s === "value_desc") list.sort((a,b)=> (b.marketValueM??-1)-(a.marketValueM??-1));
+  if (s === "rank_asc") list.sort((a,b)=> (a.fifaRank??999)-(b.fifaRank??999));
+  if (s === "pos_desc") list.sort((a,b)=> (b.possession??-1)-(a.possession??-1));
+  if (s === "def_asc") list.sort((a,b)=> (a.concededPer10??999)-(b.concededPer10??999));
+  if (s === "att_desc") list.sort((a,b)=> (b.goalsPer10??-1)-(a.goalsPer10??-1));
+
+  return list;
+}
+
+search.addEventListener("input", ()=> { renderRanking(); render(getFiltered()); });
+sort.addEventListener("change", ()=> { renderRanking(); render(getFiltered()); });
+
+
+function bracketSeedTeams(){
+  // standaard: top 8 op modelscore
+  const seeded = [...teams].sort((a,b)=> calcScore(b)-calcScore(a)).slice(0,8);
+  // kwartfinales: 1v8, 4v5, 2v7, 3v6 (klassiek)
+  return [
+    [seeded[0], seeded[7]],
+    [seeded[3], seeded[4]],
+    [seeded[1], seeded[6]],
+    [seeded[2], seeded[5]],
+  ];
+}
+
+function renderBracket(){
+  const pairs = bracketSeedTeams();
+  const qfMatches = document.querySelectorAll('.match[data-round="qf"]');
+  qfMatches.forEach((matchEl, idx)=>{
+    const [a,b] = pairs[idx];
+    const btnA = matchEl.querySelector('.team-btn[data-slot="a"]');
+    const btnB = matchEl.querySelector('.team-btn[data-slot="b"]');
+    btnA.dataset.team = a.name;
+    btnB.dataset.team = b.name;
+    btnA.innerHTML = `<span class="left"><span class="flag">${flags[a.name]||""}</span><span class="name">${a.name}</span></span><span class="tag">QF</span>`;
+    btnB.innerHTML = `<span class="left"><span class="flag">${flags[b.name]||""}</span><span class="name">${b.name}</span></span><span class="tag">QF</span>`;
+    btnA.classList.remove("selected"); btnB.classList.remove("selected");
+  });
+
+  // clear later rounds
+  document.querySelectorAll('.match[data-round="sf"] .team-btn, .match[data-round="f"] .team-btn').forEach(btn=>{
+    btn.dataset.team = "";
+    btn.innerHTML = `<span class="left"><span class="flag"></span><span class="name">—</span></span><span class="tag"></span>`;
+    btn.classList.remove("selected");
+  });
+  document.getElementById("winnerName").textContent = "—";
+  document.getElementById("winnerSub").textContent = "Klik in de finale op de winnaar.";
+}
+
+function setButtonTeam(btn, teamName, tag){
+  btn.dataset.team = teamName || "";
+  btn.innerHTML = `<span class="left"><span class="flag">${teamName ? (flags[teamName]||"") : ""}</span><span class="name">${teamName || "—"}</span></span><span class="tag">${tag || ""}</span>`;
+}
+
+function handleBracketClick(btn){
+  const matchEl = btn.closest(".match");
+  const round = matchEl.dataset.round;
+  const match = Number(matchEl.dataset.match);
+  const slot = btn.dataset.slot;
+
+  // toggle selection within match
+  matchEl.querySelectorAll(".team-btn").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+
+  const winner = btn.dataset.team;
+  if (!winner) return;
+
+  if (round === "qf") {
+    // QF winners go to SF slots:
+    // QF1 winner -> SF1 slot a, QF2 winner -> SF1 slot b
+    // QF3 winner -> SF2 slot a, QF4 winner -> SF2 slot b
+    const sfMatch = (match <= 2) ? 1 : 2;
+    const sfSlot = (match % 2 === 1) ? "a" : "b";
+    const target = document.querySelector(`.match[data-round="sf"][data-match="${sfMatch}"] .team-btn[data-slot="${sfSlot}"]`);
+    target.disabled = false;
+    setButtonTeam(target, winner, "SF");
+    // if both slots filled enable SF clicking
+    const parent = target.closest(".match");
+    const a = parent.querySelector('.team-btn[data-slot="a"]').dataset.team;
+    const b = parent.querySelector('.team-btn[data-slot="b"]').dataset.team;
+    if (a && b){
+      parent.querySelectorAll(".team-btn").forEach(x=>x.disabled = false);
+    }
+    // clear downstream (final/winner) if needed
+    if (sfMatch === 1){
+      const finalA = document.querySelector('.match[data-round="f"][data-match="1"] .team-btn[data-slot="a"]');
+      setButtonTeam(finalA, "", "");
+      finalA.disabled = true;
+    } else {
+      const finalB = document.querySelector('.match[data-round="f"][data-match="1"] .team-btn[data-slot="b"]');
+      setButtonTeam(finalB, "", "");
+      finalB.disabled = true;
+    }
+    document.getElementById("winnerName").textContent = "—";
+    document.getElementById("winnerSub").textContent = "Klik in de finale op de winnaar.";
+  }
+
+  if (round === "sf") {
+    // SF winners go to Final slots
+    const finalSlot = (match === 1) ? "a" : "b";
+    const target = document.querySelector(`.match[data-round="f"][data-match="1"] .team-btn[data-slot="${finalSlot}"]`);
+    target.disabled = false;
+    setButtonTeam(target, winner, "F");
+    // if both final teams filled enable final clicking
+    const finalMatch = target.closest(".match");
+    const a = finalMatch.querySelector('.team-btn[data-slot="a"]').dataset.team;
+    const b = finalMatch.querySelector('.team-btn[data-slot="b"]').dataset.team;
+    if (a && b){
+      finalMatch.querySelectorAll(".team-btn").forEach(x=>x.disabled = false);
+    }
+    document.getElementById("winnerName").textContent = "—";
+    document.getElementById("winnerSub").textContent = "Klik in de finale op de winnaar.";
+  }
+
+  if (round === "f") {
+    document.getElementById("winnerName").textContent = `${flags[winner] || ""} ${winner}`;
+    document.getElementById("winnerSub").textContent = "Nice! Dit is jouw voorspelling.";
+  }
+}
+
+function hookBracket(){
+  document.querySelectorAll("#bracket .team-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      if (btn.disabled) return;
+      handleBracketClick(btn);
+    });
+  });
+  const reset = document.getElementById("resetBracket");
+  if (reset){
+    reset.addEventListener("click", ()=>{
+      renderBracket();
+    });
+  }
+}
+
+
+const afconGroups = {
+  "A": [
+    "Marokko",
+    "Zambia",
+    "Comoren",
+    "Mali"
+  ],
+  "B": [
+    "Zimbabwe",
+    "Angola",
+    "Egypte",
+    "South Africa"
+  ],
+  "C": [
+    "Tanzania",
+    "Oeganda",
+    "Tunesië",
+    "Nigeria"
+  ],
+  "D": [
+    "Botswana",
+    "Benin",
+    "DR Congo",
+    "Senegal"
+  ],
+  "E": [
+    "Soedan",
+    "Equatoriaal-Guinee",
+    "Burkina Faso",
+    "Algerije"
+  ],
+  "F": [
+    "Mozambique",
+    "Gabon",
+    "Kameroen",
+    "Ivoorkust"
+  ]
+};
+
+function allKnownTeams(){
+  // Teams from dataset + any teams appearing in groups
+  const set = new Set(teams.map(t=>t.name));
+  Object.values(afconGroups).flat().forEach(n=>set.add(n));
+  return [...set];
+}
+
+function getTeamObj(name){
+  return teams.find(t=>t.name===name) || {name};
+}
+
+function ensureFlags(){
+  // extend flags (if not already)
+  const extra = {"Zambia": "🇿🇲", "Mali": "🇲🇱", "Zimbabwe": "🇿🇼", "Angola": "🇦🇴", "South Africa": "🇿🇦", "Tanzania": "🇹🇿", "Tunesië": "🇹🇳", "DR Congo": "🇨🇩", "Equatoriaal-Guinee": "🇬🇶", "Burkina Faso": "🇧🇫", "Gabon": "🇬🇦", "Kameroen": "🇨🇲"};
+  Object.entries(extra).forEach(([k,v])=>{ if(!flags[k]) flags[k]=v; });
+}
+
+function renderGroups(){
+  ensureFlags();
+  const wrap = document.getElementById("groups");
+  if(!wrap) return;
+
+  wrap.innerHTML = Object.entries(afconGroups).map(([g, list])=>{
+    const options = [1,2,3,4].map(n=>`<option value="${n}">${n}</option>`).join("");
+    // default: 1..4 in listed order
+    const rows = list.map((name, idx)=>{
+      return `
+        <div class="grow">
+          <div class="gteam"><span class="flag">${flags[name]||""}</span>${name}</div>
+          <select class="pos" data-group="${g}" data-team="${name}">
+            ${options}
+          </select>
+        </div>
+      `;
+    }).join("");
+    return `
+      <div class="gcard">
+        <div class="gtitle">
+          <div>Groep ${g}</div>
+          <div class="muted">1–4 invullen</div>
+        </div>
+        ${rows}
+      </div>
+    `;
+  }).join("");
+
+  // set defaults 1..4
+  wrap.querySelectorAll("select.pos").forEach(sel=>{
+    const team = sel.dataset.team;
+    const group = sel.dataset.group;
+    const idx = afconGroups[group].indexOf(team);
+    sel.value = String(idx+1);
+    sel.addEventListener("change", ()=> {
+      normalizeGroup(group);
+      updateQualification();
+    });
+  });
+
+  Object.keys(afconGroups).forEach(g=>normalizeGroup(g));
+  updateQualification();
+}
+
+function normalizeGroup(group){
+  // Keep positions unique inside group by swapping duplicates (simple fix)
+  const sels = [...document.querySelectorAll(`select.pos[data-group="${group}"]`)];
+  const used = {};
+  sels.forEach(sel=>{
+    const val = sel.value;
+    if(used[val]){
+      // swap with the other one
+      const other = used[val];
+      const old = other.value;
+      other.value = sel.dataset._prev || String(findFree(group));
+      sel.dataset._prev = val;
+    } else {
+      used[val]=sel;
+      sel.dataset._prev = val;
+    }
+  });
+  function findFree(group){
+    const taken = new Set(sels.map(s=>s.value));
+    for(let i=1;i<=4;i++) if(!taken.has(String(i))) return i;
+    return 4;
+  }
+}
+
+function readGroupRanks(){
+  const ranks = {};
+  Object.entries(afconGroups).forEach(([g, list])=>{
+    ranks[g] = list.map(name=>{
+      const sel = document.querySelector(`select.pos[data-group="${g}"][data-team="${CSS.escape(name)}"]`);
+      const pos = sel ? Number(sel.value) : 99;
+      return {name, pos};
+    }).sort((a,b)=>a.pos-b.pos);
+  });
+  return ranks;
+}
+
+function chip(name, cls=""){
+  return `<span class="chip ${cls}"><span class="flag">${flags[name]||""}</span> ${name}</span>`;
+}
+
+function updateQualification(){
+  const ranks = readGroupRanks();
+  const top2 = [];
+  const thirds = []; // all 3rd-placed candidates
+  Object.entries(ranks).forEach(([g, arr])=>{
+    if(arr[0]) top2.push(arr[0].name);
+    if(arr[1]) top2.push(arr[1].name);
+    if(arr[2]) thirds.push({group:g, name:arr[2].name});
+  });
+
+  const top2El = document.getElementById("qTop2");
+  const best3El = document.getElementById("qBest3");
+  const allEl = document.getElementById("qAll");
+  if(!top2El || !best3El || !allEl) return;
+
+  top2El.innerHTML = top2.map(n=>chip(n,"gold")).join("");
+
+  // render third-place checkboxes
+  best3El.innerHTML = thirds.map(t=>{
+    return `
+      <label class="chip">
+        <input type="checkbox" class="best3" data-team="${t.name}" style="margin-right:8px"/>
+        <span class="flag">${flags[t.name]||""}</span> ${t.name} <span class="muted" style="margin-left:6px">(#3 groep ${t.group})</span>
+      </label>
+    `;
+  }).join("");
+
+  // keep max 4 checked
+  best3El.querySelectorAll("input.best3").forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      const checked = [...best3El.querySelectorAll("input.best3:checked")];
+      if(checked.length>4) cb.checked = false;
+      updateAll();
+    });
+  });
+
+  function updateAll(){
+    const best = [...best3El.querySelectorAll("input.best3:checked")].map(cb=>cb.dataset.team);
+    const all = [...top2, ...best];
+    allEl.innerHTML = all.map(n=>chip(n, top2.includes(n) ? "gold" : "")).join("");
+  }
+
+  updateAll();
+}
+
+function seedBracketFromQualified(){
+  const allEl = document.getElementById("qAll");
+  if(!allEl) return [];
+  // read names from chips: safer by reading checkbox + top2
+  const ranks = readGroupRanks();
+  const top2 = [];
+  Object.values(ranks).forEach(arr=>{ if(arr[0]) top2.push(arr[0].name); if(arr[1]) top2.push(arr[1].name); });
+  const best3 = [...document.querySelectorAll("#qBest3 input.best3:checked")].map(cb=>cb.dataset.team);
+  const qualified = [...top2, ...best3];
+
+  // pick top 8 based on modelscore (teams not in dataset get score 0)
+  const scored = qualified.map(name=>{
+    const obj = getTeamObj(name);
+    return {name, score: (obj && obj.name && teams.find(t=>t.name===obj.name)) ? calcScore(obj) : 0};
+  });
+  scored.sort((a,b)=> b.score - a.score);
+  return scored.slice(0,8).map(x=>x.name);
+}
+
+function hookQualifiedButton(){
+  const btn = document.getElementById("useQualified");
+  if(!btn) return;
+  btn.addEventListener("click", ()=>{
+    const top8 = seedBracketFromQualified();
+    if(top8.length<8) return;
+    // Fill QF as 1v8 4v5 2v7 3v6
+    const pairs = [
+      [top8[0], top8[7]],
+      [top8[3], top8[4]],
+      [top8[1], top8[6]],
+      [top8[2], top8[5]],
+    ];
+    const qfMatches = document.querySelectorAll('.match[data-round="qf"]');
+    qfMatches.forEach((matchEl, idx)=>{
+      const [a,b] = pairs[idx];
+      const btnA = matchEl.querySelector('.team-btn[data-slot="a"]');
+      const btnB = matchEl.querySelector('.team-btn[data-slot="b"]');
+      btnA.dataset.team = a;
+      btnB.dataset.team = b;
+      btnA.innerHTML = `<span class="left"><span class="flag">${flags[a]||""}</span><span class="name">${a}</span></span><span class="tag">QF</span>`;
+      btnB.innerHTML = `<span class="left"><span class="flag">${flags[b]||""}</span><span class="name">${b}</span></span><span class="tag">QF</span>`;
+      btnA.classList.remove("selected"); btnB.classList.remove("selected");
+    });
+    // clear next rounds and winner
+    renderBracket();
+    // overwrite qf with qualified seeding (renderBracket resets), so apply again after reset
+    const qfMatches2 = document.querySelectorAll('.match[data-round="qf"]');
+    qfMatches2.forEach((matchEl, idx)=>{
+      const [a,b] = pairs[idx];
+      const btnA = matchEl.querySelector('.team-btn[data-slot="a"]');
+      const btnB = matchEl.querySelector('.team-btn[data-slot="b"]');
+      btnA.disabled = false; btnB.disabled = false;
+      btnA.dataset.team = a; btnB.dataset.team = b;
+      btnA.innerHTML = `<span class="left"><span class="flag">${flags[a]||""}</span><span class="name">${a}</span></span><span class="tag">QF</span>`;
+      btnB.innerHTML = `<span class="left"><span class="flag">${flags[b]||""}</span><span class="name">${b}</span></span><span class="tag">QF</span>`;
+    });
+  });
+}
+
+function renderRanking(){
+  const sorted = [...teams].sort((a,b)=> calcScore(b)-calcScore(a));
+  const top3El = document.getElementById("top3");
+  const tbody = document.querySelector("#rankTable tbody");
+  if (!top3El || !tbody) return;
+
+  // Top 3 cards
+  const labels = ["#1 Favoriet", "#2 Outsider", "#3 Dark horse"];
+  top3El.innerHTML = sorted.slice(0,3).map((t,idx)=>{
+    const sc = calcScore(t);
+    return `
+      <div class="topcard">
+        <div class="place">${labels[idx] || ("#"+(idx+1))}</div>
+        <div class="tname"><span class="flag">${flags[t.name] || ""}</span>${t.name}</div>
+        <div class="tscore">${sc}</div>
+        <div class="tsub">FIFA ${fmtRank(t.fifaRank)} • Balbezit ${safe(t.possession,"—")}${t.possession!=null?"%":""}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Full ranking table
+  tbody.innerHTML = sorted.map((t,idx)=>{
+    const sc = calcScore(t);
+    const poss = t.possession!=null ? (t.possession+"%") : "—";
+    const def = t.concededPer10!=null ? t.concededPer10 : "—";
+    return `
+      <tr>
+        <td><b>${idx+1}</b></td>
+        <td><span class="flag">${flags[t.name] || ""}</span><b>${t.name}</b></td>
+        <td><b>${sc}</b></td>
+        <td>${fmtRank(t.fifaRank)}</td>
+        <td>${poss}</td>
+        <td>${def}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+renderRanking();
+renderBracket();
+hookBracket();
+renderGroups();
+hookQualifiedButton();
+render(getFiltered());
+
+</script>
+</body>
+</html>
